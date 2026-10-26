@@ -335,8 +335,8 @@
                         <div id="store-status-badge"></div>
                     </div>
                     <div class="mt-4 pt-4 border-t border-bahariCoffee/10 text-xs font-bold text-zinc-500 dark:text-zinc-400 space-y-2">
-                        <p class="flex justify-between gap-4"><span>Mon, Tue, Wed, Fri, Sat</span><span class="text-bahariCoffee dark:text-bahariBlue">11:00 AM - 5:00 PM</span></p>
-                        <p class="flex justify-between gap-4"><span>Thursday & Sunday</span><span class="text-rose-500">Closed</span></p>
+                        <p class="flex justify-between gap-4"><span>Mon, Tue, Wed, Thu, Sat</span><span class="text-bahariCoffee dark:text-bahariBlue">11:00 AM - 5:00 PM</span></p>
+                        <p class="flex justify-between gap-4"><span>Friday & Sunday</span><span class="text-rose-500">Closed</span></p>
                         <p id="store-status-note" class="hidden text-rose-500 font-black pt-1"></p>
                     </div>
                 </div>
@@ -665,7 +665,7 @@
 
         /* ---- Opening hours & Tanzania public-holiday awareness ---- */
         const OPEN_FROM = 11, OPEN_TO = 17;        // café hours 11:00 – 17:00
-        const CLOSED_WEEKDAYS = [0, 4];            // Sunday (0) & Thursday (4)
+        const CLOSED_WEEKDAYS = [0, 5];            // Sunday (0) & Friday (5)
         const WEEKDAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
         // Tanzania public holidays. UPDATE ONCE A YEAR.
