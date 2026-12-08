@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>
+// Support a host that serves this folder without redirecting to its trailing slash.
+(function(){var p=location.pathname;if(location.protocol!=='file:'&&p.endsWith('/doomsday-2')){var b=document.createElement('base');b.href=location.origin+p+'/';document.head.prepend(b)}})();
+</script>
+<meta name="description" content="Unifeet Doomsday merchandise. Collection shirts TSh 35,000, caps TSh 10,000, shirt and cap TSh 40,000, custom tees TSh 45,000.">
+<link rel="canonical" href="https://skani.space/doomsday-2/">
+<link rel="stylesheet" href="assets/fonts.css">
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unifeet Doomsday · Armored Skani</title>
+
+
+<style>
+/* VOICE: cinematic, cold, premium streetwear drop — a collector capsule, not a cartoon.
+   IDEA: a film-release merch store: photo-led hero, countdown strip, numbered editions like limited prints.
+   PICTURE: full-bleed hero photo (your key art) + real product photos in a 2-up shop grid.
+   COLOUR and TYPE: near-black, bone ink, one acid-lime accent. Anton display, Instrument Serif italic, Inter body, Share Tech Mono labels.
+   LAYOUT: one mobile column, max 480px: header, hero, countdown, ticker, editions, capsule bundle, how-to-order, FAQ, footer, bag. */
+:root{color-scheme:dark;--bg:#0b0d0b;--p1:#121512;--p2:#181c18;--line:#262b26;--ink:#ecefe6;--mute:#8d948b;--acid:#c6f36b;--acid2:#a6dc3f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#050605;color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+.app{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative}
+.mono{font-family:"Share Tech Mono",monospace;letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+.disp{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
+.ser{font-family:"Instrument Serif",Georgia,serif;font-style:italic}
+:focus-visible{outline:2px solid var(--acid);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<!-- shared art: original rune sigil + gothic citadel -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <filter id="gl"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <symbol id="rune" viewBox="0 0 200 200"><g fill="none" stroke="currentColor">
+  <circle cx="100" cy="100" r="96" stroke-width="1.5"/><circle cx="100" cy="100" r="86" stroke-width="1" stroke-dasharray="3 5"/>
+  <circle cx="100" cy="100" r="62" stroke-width="2"/><circle cx="100" cy="100" r="54" stroke-width=".8"/>
+  <path stroke-width="2" d="M100 4v16M100 180v16M4 100h16M180 100h16M32 32l11 11M157 157l11 11M168 32l-11 11M43 157l-11 11"/>
+  <path stroke-width="1.4" d="M100 22l5 9h-10zM100 178l5-9h-10zM22 100l9 5v-10zM178 100l-9 5v-10z"/>
+  <path stroke-width="2.4" d="M100 58l36 21v42l-36 21-36-21V79z"/>
+  <path stroke-width="3" d="M84 82v24q0 12 16 12t16-12V82" filter="url(#gl)"/>
+  <g stroke-width="1.2"><path d="M70 40h8v6h-8zM122 40h8v6h-8zM40 70v8h6v-8zM154 122v8h6v-8zM70 154h8v6h-8zM122 154h8v6h-8zM40 122v8h6v-8zM154 70v8h6v-8z"/></g>
+ </g></symbol>
+ <symbol id="city" viewBox="0 0 480 160">
+  <path d="M0 160V120h20v-20l10-20 10 20v10h20V70l10-30 10 30v20h20V60h8l10-40 10 40h8v40h14V80l15-30 15 30v30h20V50l15-50 15 50v40h15V75l10-20 10 20v25h20V65h7l10-35 10 35h8v45h20V85l10-25 10 25v20h20V70l12-25 12 25v30h16V90l10-20 10 20v25h20V95l10-15 10 15v65z" fill="currentColor"/>
+  <g class="win" fill="#c6f36b"><rect x="114" y="66" width="4" height="8"/><rect x="212" y="58" width="5" height="10"/><rect x="212" y="76" width="5" height="6"/><rect x="298" y="72" width="4" height="8"/><rect x="66" y="78" width="3" height="6"/><rect x="389" y="78" width="4" height="7"/><rect x="161" y="88" width="4" height="6"/></g>
+ </symbol>
+</defs></svg>
+
+<!-- preloader: boot terminal + iron gate -->
+<style>
+body.lock{overflow:hidden}
+#boot{position:fixed;inset:0;z-index:100;background:#030403;overflow:hidden}
+#boot.open{animation:bootOut .7s 1.7s forwards;pointer-events:none}
+@keyframes bootOut{to{opacity:0;visibility:hidden}}
+.doors{position:absolute;inset:0}
+#boot.open .doors{animation:dsh .45s}
+@keyframes dsh{20%{transform:translate(-5px,2px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
+.door{position:absolute;top:0;bottom:0;width:50.2%;overflow:hidden;transition:transform 1.5s cubic-bezier(.75,0,.2,1) .35s;
+ background:radial-gradient(circle at 14px 14px,#7a8478 2px,#262b26 3.2px,transparent 4px) 0 0/112px 112px,linear-gradient(0deg,rgba(0,0,0,.65) 2px,transparent 2px) 0 0/100% 112px,linear-gradient(90deg,#141814,#2b312b 45%,#1a1e1a 70%,#101310)}
+.door.l{left:0;box-shadow:inset -20px 0 40px rgba(0,0,0,.85)}.door.r{right:0;box-shadow:inset 20px 0 40px rgba(0,0,0,.85);transform:scaleX(1)}
+#boot.open .door.l{transform:translateX(-104%)}#boot.open .door.r{transform:translateX(104%)}
+.half{position:absolute;top:calc(44% - 110px);width:220px;height:220px;color:#56604f;transition:color .6s,filter .6s}
+.door.l .half{right:-110px}.door.r .half{left:-110px}
+#boot.ready .half{color:#c6f36b;filter:drop-shadow(0 0 14px rgba(198,243,107,.7))}
+.seam{position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:#c6f36b;box-shadow:0 0 22px 5px rgba(198,243,107,.55);opacity:0;transition:opacity .5s}
+#boot.ready .seam{opacity:1;animation:seam 1.6s ease-in-out infinite}#boot.open .seam{opacity:0;animation:none}
+@keyframes seam{50%{box-shadow:0 0 40px 10px rgba(198,243,107,.8)}}
+.gtop{position:absolute;left:0;right:0;top:9%;text-align:center;opacity:0;transition:opacity .6s .2s}
+.gtop b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:46px;letter-spacing:.06em;line-height:1;background:linear-gradient(180deg,#f4f7ef,#9aa094 60%,#e3e7dd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gtop span{font-family:"Share Tech Mono",monospace;color:#c6f36b;letter-spacing:.3em;font-size:12px}
+.gbtn{position:absolute;left:50%;top:calc(44% + 136px);transform:translateX(-50%);opacity:0;transition:opacity .5s .4s;white-space:nowrap}
+#boot.ready .gtop,#boot.ready .gbtn{opacity:1}#boot.open .gtop,#boot.open .gbtn{opacity:0;transition-delay:0s}
+.term{position:absolute;inset:0;z-index:3;background:#030403;padding:30px 22px;display:flex;flex-direction:column;justify-content:center;transition:opacity .7s}
+#boot.ready .term{opacity:0;pointer-events:none}
+.term pre{margin:0;font:13px/1.9 "Share Tech Mono",monospace;color:#c6f36b;text-shadow:0 0 8px rgba(198,243,107,.5);white-space:pre-wrap;min-height:13em}
+.term pre::after{content:"█";animation:blk .7s steps(1) infinite}
+@keyframes blk{50%{opacity:0}}
+.tbar{height:4px;background:#0f150f;margin-top:18px;overflow:hidden}.tbar i{display:block;height:100%;width:0;background:#c6f36b;box-shadow:0 0 12px #c6f36b;transition:width .3s}
+.tmeta{display:flex;justify-content:space-between;font:12px "Share Tech Mono",monospace;color:#5d6a55;margin-top:8px;letter-spacing:.12em}
+.skip{position:absolute;z-index:4;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:none;border:1px solid #263026;color:#6f7b67;font:12px "Share Tech Mono",monospace;letter-spacing:.14em;padding:10px 14px;cursor:pointer}
+#boot.open .skip{display:none}
+</style>
+<div id="boot">
+  <div class="doors">
+    <div class="door l"><svg class="half" viewBox="0 0 200 200"><use href="#rune"/></svg></div>
+    <div class="door r"><svg class="half" viewBox="0 0 200 200"><use href="#rune"/></svg></div>
+    <div class="seam"></div>
+  </div>
+  <div class="gtop"><b>UNIFEET</b><span>DOOMSDAY ARMORY</span></div>
+  <button class="cta gbtn" id="gateBtn">Open the gate</button>
+  <div class="term"><pre id="bootTx"></pre><div class="tbar"><i id="bootBar"></i></div><div class="tmeta"><span>UNIFEET // DOOMSDAY PROTOCOL</span><span id="bootPc">0%</span></div></div>
+  <button class="skip" id="skip">SKIP ›</button>
+</div>
+
+<div class="app" id="app">
+
+<!-- header -->
+<style>
+.hd{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(11,13,11,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;letter-spacing:-.02em}
+.logo.uf{font-family:Anton,sans-serif;font-weight:400;font-size:22px;letter-spacing:.04em}
+.logo i{width:22px;height:22px;background:var(--acid);clip-path:polygon(40% 0,100% 0,62% 42%,90% 42%,30% 100%,46% 56%,14% 56%)}
+.hd .mono{color:var(--mute);font-size:11px;margin-left:4px}
+.ib{margin-left:auto;width:44px;height:44px;display:grid;place-items:center;background:none;border:0;cursor:pointer;color:var(--ink)}
+.ib+.ib{margin-left:0;border-left:1px solid var(--line)}
+.ib svg{width:20px;height:20px}
+.cnt{position:absolute;margin:-18px 0 0 18px;min-width:20px;height:20px;border-radius:10px;background:var(--acid);color:#0b0d0b;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.ib.bag{position:relative}
+</style>
+<header class="hd">
+  <div class="logo uf">UNIFEET</div><span class="mono">Doomsday capsule</span>
+  <button class="intro-replay" id="replayIntro">Intro</button><button class="ib" id="snd" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="sndX" d="M17 9l4 6M21 9l-4 6"/></svg></button>
+  <button class="ib bag" id="bagBtn" aria-label="Open bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="cnt" id="cnt">0</span></button>
+</header>
+
+<!-- hero -->
+<style>
+.hero{position:relative;height:min(600px,86vh);min-height:500px;overflow:hidden;display:flex;align-items:flex-end;background:#070907}
+.hero .bgimg{position:absolute;inset:0;background-size:cover;background-position:center 20%;transform:scale(1.06);animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.14) translateY(-10px)}}
+.hero .atmo{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 28%,rgba(120,200,90,.22),transparent 70%),radial-gradient(80% 60% at 20% 80%,rgba(40,80,40,.35),transparent 70%),linear-gradient(180deg,#0e130e,#060806)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;opacity:.8}
+.hero .grain{position:absolute;inset:-50%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");opacity:.13;animation:gr .6s steps(3) infinite;pointer-events:none}
+@keyframes gr{33%{transform:translate(-4%,3%)}66%{transform:translate(3%,-5%)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,13,11,.1) 0%,rgba(11,13,11,.15) 38%,rgba(11,13,11,.78) 66%,rgba(11,13,11,.92) 100%)}
+.hero .tx{position:relative;padding:0 20px 28px;width:100%}
+.kick{display:flex;align-items:center;gap:10px;color:var(--acid)}
+.kick::before{content:"";width:26px;height:1px;background:var(--acid)}
+.h1{font-size:clamp(64px,19vw,92px);line-height:.9;margin:10px 0 2px;background:linear-gradient(180deg,#fbfdf6 0%,#d9ddd2 45%,#9aa093 70%,#e9ece3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 20px rgba(0,0,0,.6))}
+.h2{font-size:clamp(30px,8.5vw,40px);line-height:1.05;margin:0 0 10px;color:#e6e9df}
+.hero p{margin:0 0 18px;color:#c9cec4;font-size:16px}
+.cta{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 22px;background:var(--acid);color:#0b0d0b;border:0;font-weight:600;font-size:16px;cursor:pointer;border-radius:3px;transition:transform .15s,box-shadow .2s}
+.cta:hover{box-shadow:0 0 30px rgba(198,243,107,.35);transform:translateY(-1px)}
+.cta svg{width:18px;height:18px}
+.ph-note{position:absolute;top:14px;right:14px;z-index:2;color:#6f776d;font-size:11px}
+</style>
+<section class="hero" id="hero">
+  <div class="atmo"></div><div class="bgimg" id="heroImg"></div><canvas id="smoke"></canvas><div class="grain"></div><svg class="city back" viewBox="0 0 480 160" aria-hidden="true"><use href="#city"/></svg><svg class="city front" viewBox="0 0 480 160" aria-hidden="true" style="transform:scaleX(-1)"><use href="#city"/></svg><div class="shade"></div><svg class="hsig" viewBox="0 0 200 200" aria-hidden="true"><use href="#rune"/></svg><svg class="bolt" id="bolt" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="boltP" stroke="#eaffc0" stroke-width=".5" fill="none" filter="url(#gl)" vector-effect="non-scaling-stroke" style="stroke-width:2"/></svg>
+  <span class="mono ph-note" id="heroNote">Key art slot</span>
+  <div class="tx">
+    <div class="kick mono">Fan capsule &nbsp;/&nbsp; Vol. 01</div>
+    <h1 class="h1 disp">Doomsday</h1>
+    <h2 class="h2 ser">The Collector’s Drop</h2>
+    <p>Five tees. Three caps. Or bring your own design.</p>
+    <button class="cta" data-go="editions">Shop the drop <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+  </div>
+</section>
+
+<!-- countdown: iron clock -->
+<style>
+.cd{position:relative;padding:16px 14px 18px;background:radial-gradient(circle at 8px 8px,#6d776b 1.6px,transparent 2.6px) 0 0/calc(100% - 16px) calc(100% - 16px) no-repeat,radial-gradient(circle at calc(100% - 8px) 8px,#6d776b 1.6px,transparent 2.6px),radial-gradient(circle at 8px calc(100% - 8px),#6d776b 1.6px,transparent 2.6px),radial-gradient(circle at calc(100% - 8px) calc(100% - 8px),#6d776b 1.6px,transparent 2.6px),linear-gradient(180deg,#1a1f1a,#0a0c0a);border-top:1px solid #3c453c;border-bottom:1px solid #000;overflow:hidden}
+.cdh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 6px 12px}
+.cdh b{display:flex;align-items:center;gap:8px;color:var(--acid);font-weight:400;font-size:12px}
+.cdh b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 10px var(--acid);animation:pl 1s infinite}
+@keyframes pl{50%{opacity:.25}}
+.cdh span{color:var(--mute);font-size:11px;white-space:nowrap}
+.dig{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:5px;align-items:center}
+.slot{position:relative;overflow:hidden;text-align:center;padding:12px 0 7px;background:#020402;border:1px solid #2b332b;box-shadow:inset 0 6px 16px rgba(0,0,0,.95),inset 0 0 24px rgba(198,243,107,.07),0 1px 0 rgba(255,255,255,.06)}
+.slot::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px);pointer-events:none}
+.slot b{display:block;font-family:"Share Tech Mono",monospace;font-weight:400;font-size:clamp(30px,10vw,42px);line-height:1;color:var(--acid);text-shadow:0 0 10px rgba(198,243,107,.85),0 0 30px rgba(198,243,107,.4);font-variant-numeric:tabular-nums}
+.slot b.burn{animation:burn .6s ease-out}
+@keyframes burn{0%{color:#fff;text-shadow:0 0 18px #fff,0 0 40px var(--acid);transform:scale(1.2);filter:blur(2px)}25%{opacity:.35}40%{opacity:1}100%{transform:none;filter:none}}
+.slot small{display:block;color:var(--mute);font-family:"Share Tech Mono",monospace;font-size:10px;letter-spacing:.16em;margin-top:6px}
+.col{font-family:"Share Tech Mono",monospace;font-size:26px;color:var(--acid);opacity:.3;margin-top:-14px}
+.col.beat{animation:beat .7s ease-out}
+@keyframes beat{0%{opacity:1;text-shadow:0 0 14px var(--acid);transform:scale(1.35)}100%{opacity:.3}}
+.drain{height:3px;background:#0b100b;margin:14px 6px 0;overflow:hidden}
+.drain i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#4f6b22,var(--acid));box-shadow:0 0 10px var(--acid);transition:width 1s linear}
+.cd .crk{position:absolute;inset:0;pointer-events:none;opacity:0}
+.cd.crack .crk{animation:crk .8s ease-out}
+@keyframes crk{0%{opacity:1}100%{opacity:0}}
+</style>
+<div class="cd" id="cdBox">
+  <svg class="crk" viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 L60 62 L90 80 L150 58 L190 76 L240 52 L280 74 L330 60 L400 72" stroke="#eaffc0" stroke-width="2" fill="none" filter="url(#gl)"/></svg>
+  <div class="cdh"><b class="mono" id="cdLbl">The hour approaches</b><span class="mono" id="cdDate"></span></div>
+  <div class="dig"><div class="slot"><b id="cD">00</b><small>DAYS</small></div><i class="col">:</i><div class="slot"><b id="cH">00</b><small>HRS</small></div><i class="col">:</i><div class="slot"><b id="cM">00</b><small>MIN</small></div><i class="col">:</i><div class="slot"><b id="cS">00</b><small>SEC</small></div></div>
+  <div class="drain"><i id="cdBar"></i></div>
+</div>
+
+<!-- marquee: crossed iron bands -->
+<style>
+.tkw{position:relative;height:104px;overflow:hidden;background:#070907}
+.tk{position:absolute;left:-12%;right:-12%;top:50%}
+.tk div{display:flex;width:max-content;animation:mq 30s linear infinite}
+.tk span{padding:14px 20px;font-family:"Share Tech Mono",monospace;font-size:14px;letter-spacing:.22em;white-space:nowrap}
+.tk span i{font-style:normal;margin-left:20px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tk.main{z-index:2;transform:translateY(-50%) rotate(-3deg);background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(180deg,#434b43,#1c211c 48%,#2c332c);border-top:1px solid #6a7569;border-bottom:1px solid #000;box-shadow:0 10px 26px rgba(0,0,0,.75)}
+.tk.main::before,.tk.main::after{content:"";position:absolute;left:0;right:0;height:6px;background:radial-gradient(circle,#88927f 1.4px,#151915 2.4px,transparent 3px) 0 0/30px 6px repeat-x}
+.tk.main::before{top:3px}.tk.main::after{bottom:3px}
+.tk.main span{color:var(--acid);text-shadow:0 0 10px rgba(198,243,107,.6),0 1px 0 #000}
+.tk.main span i{color:#e6eadf}
+.tk.b2{z-index:1;transform:translateY(-50%) rotate(3deg);background:#0d110d;border-top:1px solid #1f281f;border-bottom:1px solid #1f281f}
+.tk.b2 div{animation-direction:reverse;animation-duration:38s}
+.tk.b2 span{color:transparent;-webkit-text-stroke:1px rgba(198,243,107,.38)}
+</style>
+<div class="tkw" aria-hidden="true"><div class="tk b2"><div id="tick2"></div></div><div class="tk main"><div id="tick"></div></div></div>
+
+<!-- category nav -->
+<style>
+.cat{position:sticky;top:69px;z-index:20;display:flex;gap:8px;padding:12px 20px;background:rgba(11,13,11,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.cat::-webkit-scrollbar{display:none}
+.cat button{flex:none;min-height:40px;padding:0 16px;border:1px solid var(--line);background:var(--p1);border-radius:20px;cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.cat button b{font-family:"Share Tech Mono",monospace;font-weight:400;color:var(--acid);margin-left:6px;font-size:13px}
+html{scroll-padding-top:130px}
+</style>
+<nav class="cat"><button data-go="editions">Shirts<b>35K</b></button><button data-go="caps">Caps<b>10K</b></button><button data-go="combo">Shirt + Cap<b>40K</b></button><button data-go="custom">Your design<b>45K</b></button></nav>
+
+<!-- editions -->
+<style>
+.sec{padding:32px 20px 8px}
+.sh2{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.sh2 h3{font-size:clamp(34px,10vw,44px);line-height:.95;margin:6px 0 6px}
+.sh2 p{margin:0;color:var(--mute);font-size:14px}
+.pick{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--p1);cursor:pointer;border-radius:3px;font-weight:600;font-size:14px}
+.pick svg{width:18px;height:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+.it{cursor:pointer;position:relative}
+.it.spin .ph{outline:2px solid var(--acid);outline-offset:2px}
+.ph{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:2px;background:#1a1d19}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.it:hover .ph img{transform:scale(1.05)}
+.ph .fab{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:radial-gradient(70% 60% at 50% 45%,var(--c1),var(--c2));}
+.ph .fab b{font-family:Anton,sans-serif;font-weight:400;font-size:64px;line-height:1;color:rgba(255,255,255,.12)}
+.ph .fab span{font-size:11px;color:rgba(255,255,255,.4)}
+.ed{position:absolute;top:10px;left:10px;background:rgba(11,13,11,.85);color:var(--ink);padding:4px 8px;font-size:11px}
+.low{position:absolute;top:10px;right:10px;background:var(--acid);color:#0b0d0b;padding:4px 8px;font-size:11px}
+.qa{position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:50%;border:0;background:#0b0d0b;color:var(--ink);font-size:22px;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.5);transition:background .2s,color .2s}
+.qa:hover{background:var(--acid);color:#0b0d0b}
+.it h4{margin:10px 0 2px;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.it .pr{font-family:"Share Tech Mono",monospace;font-size:14px;color:#cfd4c9}
+.sw{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13px;margin-top:2px}
+.sw i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+.samp{color:#5f675d;font-size:12px;margin-top:18px}
+</style>
+<section class="sec" id="editions">
+  <div class="sh2"><div><div class="kick mono">Capsule 001</div><h3 class="disp">The five editions</h3><p>TZS 35,000 each · pre-order now</p></div>
+  <button class="pick" id="pickBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>Pick for me</button></div>
+  <div class="grid" id="grid"></div>
+  <p class="samp" id="sampNote">Artwork placement concepts · final product details confirmed before printing.</p>
+</section>
+
+<!-- caps -->
+<style>
+.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
+.grid.c3 .ph{aspect-ratio:1}
+.grid.c3 h4{font-size:15px}
+.grid.c3 .qa{width:34px;height:34px;font-size:18px}
+.grid.c3 .fab b{font-size:40px}
+</style>
+<section class="sec" id="caps">
+  <div class="sh2"><div><div class="kick mono">Headwear</div><h3 class="disp">The caps</h3><p>TZS 10,000 each · one size, adjustable</p></div></div>
+  <div class="grid c3" id="capGrid"></div>
+</section>
+
+<!-- combo -->
+<style>
+.bun{margin:30px 20px 0;border:1px solid #33402a;background:linear-gradient(135deg,#161c13,#0d100d);padding:20px;position:relative;overflow:hidden}
+.bun::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;background:radial-gradient(circle,rgba(198,243,107,.2),transparent 70%);pointer-events:none}
+.bun h3{font-size:34px;line-height:1;margin:8px 0 4px}
+.bun p{margin:0;color:var(--mute);font-size:15px}
+.duo{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:16px 0}
+.duo .ph{aspect-ratio:4/5}.duo .ph.cp{aspect-ratio:1}
+.duo .plus{font-family:Anton,sans-serif;font-size:28px;color:var(--acid)}
+.bun .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.bun .pr{font-family:"Share Tech Mono",monospace;font-size:22px}
+.bun s{color:var(--mute);font-size:14px;margin-left:6px}
+.save{display:inline-block;margin-left:8px;background:var(--acid);color:#0b0d0b;font-size:12px;padding:2px 6px;font-family:"Share Tech Mono",monospace}
+</style>
+<section class="bun" id="combo">
+  <div class="kick mono">The combo</div>
+  <h3 class="disp">Shirt + cap</h3>
+  <p>Any edition with any cap. The full Doomsday kit.</p>
+  <div class="duo" id="duo"></div>
+  <div class="row"><div><span class="pr" id="cbP"></span><s id="cbW"></s><span class="save" id="cbS"></span></div><button class="cta" id="comboBtn">Build my combo</button></div>
+</section>
+
+<!-- custom -->
+<style>
+.cus{margin:30px 20px 0;padding:22px 20px;border:1px dashed #4b5a3a;background:repeating-linear-gradient(135deg,#0f120f 0 14px,#111511 14px 28px)}
+.cus h3{font-size:34px;line-height:1;margin:8px 0 6px}
+.cus p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.cus ol{margin:0 0 18px;padding:0;list-style:none;display:grid;gap:8px}
+.cus li{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.cus li b{font-family:"Share Tech Mono",monospace;color:var(--acid);font-weight:400}
+.cus .pr{font-family:"Share Tech Mono",monospace;font-size:22px}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;min-height:150px;border:1px dashed var(--line);background:var(--p1);border-radius:3px;cursor:pointer;color:var(--mute);font-size:14px;padding:14px;position:relative;overflow:hidden;margin:0}
+.drop img{max-width:100%;max-height:220px;display:block}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.li .ph img{width:100%;height:100%;object-fit:cover}
+</style>
+<section class="cus" id="custom">
+  <div class="kick mono">Custom</div>
+  <h3 class="disp">Your design. Our print.</h3>
+  <p>Got your own Doomsday artwork? We print it on a premium tee.</p>
+  <ol><li><b>01</b>Upload or describe your design</li><li><b>02</b>Pick shirt colour and size</li><li><b>03</b>Send the file on WhatsApp — we confirm before printing</li></ol>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="pr" id="cuP"></span><button class="cta" id="customBtn">Start custom order</button></div>
+</section>
+
+<!-- chain divider -->
+<style>
+.chain{position:relative;height:18px;margin:40px 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='18'%3E%3Cellipse cx='12' cy='9' rx='10' ry='5.5' fill='none' stroke='%23525c51' stroke-width='3'/%3E%3Crect x='24' y='7' width='14' height='4' rx='2' fill='%233a423a'/%3E%3C/svg%3E") center/40px 18px repeat-x}
+.chain svg{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);color:var(--acid);background:var(--bg);border-radius:50%;filter:drop-shadow(0 0 8px rgba(198,243,107,.5))}
+</style>
+<div class="chain" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#rune"/></svg></div>
+
+<!-- the decree (how to order) -->
+<style>
+.decree{padding:34px 20px 8px}
+.tab{position:relative;overflow:hidden;text-align:center;padding:40px 22px 30px;border-radius:200px 200px 6px 6px/150px 150px 6px 6px;border:1px solid #3a443a;background:radial-gradient(70% 40% at 50% 0%,rgba(198,243,107,.16),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.02) 0 1px,transparent 1px 4px),linear-gradient(180deg,#1a1f1a,#0b0e0b 70%);box-shadow:inset 0 0 0 6px #0b0d0b,inset 0 0 0 7px #2c352c,0 20px 50px rgba(0,0,0,.6)}
+.tab .sig{width:96px;height:96px;color:var(--acid);margin:0 auto 6px;display:block;animation:rot 40s linear infinite;filter:drop-shadow(0 0 10px rgba(198,243,107,.45))}
+@keyframes rot{to{transform:rotate(360deg)}}
+.tab .by{font-family:"Share Tech Mono",monospace;color:var(--mute);font-size:12px;letter-spacing:.24em}
+.tab h3{font-family:Cinzel,serif;font-weight:800;font-size:clamp(36px,11vw,48px);line-height:1;margin:6px 0 4px;background:linear-gradient(180deg,#f4f7ef,#a9afa2 55%,#e6e9df);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tab .lead{color:var(--mute);margin:0 0 20px;font-size:15px}
+.law{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;text-align:left;padding:18px 0;border-top:1px solid #263026;position:relative}
+.law::before{content:"";position:absolute;top:-4px;left:50%;width:7px;height:7px;background:#0f130f;border:1px solid #3f4a3f;transform:translateX(-50%) rotate(45deg)}
+.law b{font-family:Cinzel,serif;font-weight:800;font-size:34px;line-height:1;color:var(--acid);text-shadow:0 0 14px rgba(198,243,107,.55);text-align:center}
+.law h5{margin:0 0 4px;font-family:Cinzel,serif;font-weight:800;font-size:17px;letter-spacing:.04em}
+.law p{margin:0;color:var(--mute);font-size:15px}
+.seal{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0 20px}
+.seal i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-family:Cinzel,serif;font-style:normal;font-weight:800;font-size:26px;color:#0b0d0b;background:radial-gradient(circle at 35% 30%,#e6ffb0,#a6dc3f 45%,#5f8a1d);box-shadow:0 0 0 4px rgba(198,243,107,.15),0 0 24px rgba(198,243,107,.4),inset 0 -4px 8px rgba(0,0,0,.35)}
+.seal span{font-family:"Share Tech Mono",monospace;font-size:12px;color:var(--mute);letter-spacing:.16em;text-align:left;line-height:1.6}
+</style>
+<section class="decree" id="decree">
+  <div class="tab rv">
+    <svg class="sig" viewBox="0 0 200 200" aria-hidden="true"><use href="#rune"/></svg>
+    <div class="by">BY ORDER OF UNIFEET</div>
+    <h3>The Decree</h3>
+    <p class="lead">Three laws stand between you and the armor.</p>
+    <div class="law rv"><b>I</b><div><h5>Choose your armor</h5><p>Pick an edition, a cap, the combo, or bring your own design.</p></div></div>
+    <div class="law rv"><b>II</b><div><h5>Send the decree</h5><p>Your order opens on WhatsApp, written and ready. One tap sends it.</p></div></div>
+    <div class="law rv"><b>III</b><div><h5>Pay on confirmation</h5><p>Cash or M-Pesa once we confirm. Delivered across Dar, or collect in person.</p></div></div>
+    <div class="seal"><i>U</i><span>SEALED IN<br>DAR ES SALAAM</span></div>
+    <button class="cta" data-go="editions">Accept the decree</button>
+  </div>
+</section>
+
+<!-- faq -->
+<style>
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acid);font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:var(--mute);font-size:15px}
+</style>
+<section class="sec">
+  <div class="sh2"><div><div class="kick mono">Details</div><h3 class="disp">Before you order</h3></div></div>
+  <details><summary>Fabric and fit</summary><p id="fFab"></p></details>
+  <details><summary>Delivery and pickup</summary><p id="fDel"></p></details>
+  <details><summary>How is availability confirmed?</summary><p>We confirm your chosen design, size and availability on WhatsApp before payment.</p></details>
+  <details><summary>Size guide</summary><p>Measured flat, in cm. Between sizes? Size up for an oversized fit.</p><div id="sz" style="margin-bottom:16px"></div></details>
+</section>
+
+<!-- footer -->
+<style>
+.ft{padding:20px 20px 110px;margin-top:0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.ft p{margin:0;color:var(--mute);font-size:13px;line-height:1.5}
+.ft a{color:var(--ink)}
+.pw{display:flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none}
+.pw .logo{font-size:17px;color:var(--ink)}
+.pw .logo i{width:18px;height:18px}
+</style>
+<div class="cityf" aria-hidden="true"><svg viewBox="0 0 480 160"><use href="#city"/></svg></div>
+<footer class="ft">
+  <p><b style="color:var(--ink)">UNIFEET</b> · Doomsday capsule<br><a id="waLink" href="#">WhatsApp us</a> · <span id="phone"></span></p>
+  <a class="pw" href="https://skani.space"><span class="mono" style="font-size:10px">Powered by</span><span class="logo"><i></i>SKANI</span></a>
+</footer>
+
+</div>
+
+<!-- bag bar -->
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(120%);transition:transform .35s}
+.bar.on{transform:none}
+.bar button{width:100%;max-width:452px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 18px;background:var(--acid);color:#0b0d0b;border:0;border-radius:3px;font-weight:600;cursor:pointer;box-shadow:0 10px 40px rgba(0,0,0,.6)}
+.bar span{font-family:"Share Tech Mono",monospace}
+.toast{position:fixed;left:50%;top:76px;z-index:60;transform:translate(-50%,-20px);opacity:0;background:#0b0d0b;border:1px solid var(--acid);padding:10px 16px;font-size:14px;transition:.3s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="bar" id="bar"><button id="barBtn"><span id="barTx">1 item · TZS 0</span>View bag →</button></div>
+<div class="toast" id="toast"></div>
+
+<!-- sheets -->
+<style>
+.ov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sht{width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--bg);border-top:1px solid var(--line);animation:up .3s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sht .in{padding:18px 20px calc(24px + env(safe-area-inset-bottom))}
+.x{position:sticky;top:0;float:right;margin:12px 12px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:rgba(11,13,11,.85);color:var(--ink);font-size:22px;cursor:pointer;z-index:2}
+.sht .ph{aspect-ratio:1;border-radius:0}
+.pt{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pt h3{margin:4px 0;font-size:34px;line-height:1}
+.pt .pr{font-family:"Share Tech Mono",monospace;font-size:18px;white-space:nowrap}
+.story{color:var(--mute);margin:6px 0 16px}
+.lb{display:flex;justify-content:space-between;color:var(--mute);margin:14px 0 8px}
+.lb a{color:var(--ink);font-size:13px;cursor:pointer;text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-width:52px;min-height:46px;padding:0 14px;border:1px solid var(--line);background:var(--p1);border-radius:3px;cursor:pointer;font-weight:600}
+.chips button.on{background:var(--ink);color:#0b0d0b;border-color:var(--ink)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:3px}
+.qty button{width:44px;height:46px;border:0;background:none;font-size:20px;cursor:pointer}
+.qty b{min-width:26px;text-align:center;font-weight:600}
+.addrow{display:flex;gap:10px;margin-top:18px}
+.addrow .cta{flex:1;justify-content:center}
+.spec{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.spec li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.spec li span{color:var(--mute)}
+.err{color:#ff8a7a;font-size:13px;min-height:18px;margin-top:8px}
+.steps{display:flex;gap:6px;margin:4px 0 16px}
+.steps i{flex:1;height:3px;background:var(--line)}
+.steps i.on{background:var(--acid)}
+.li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li .ph{aspect-ratio:1}
+.li .ph .fab b{font-size:22px}
+.li b{display:block}
+.li small{color:var(--mute)}
+.li .qty button{width:34px;height:36px}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin:16px 0}
+.tot span:last-child{font-family:"Share Tech Mono",monospace;color:var(--acid)}
+label{display:block;color:var(--mute);font-size:13px;margin:12px 0 4px}
+input,textarea{width:100%;font-size:16px;padding:12px;background:var(--p1);border:1px solid var(--line);border-radius:3px}
+input:focus,textarea:focus{outline:none;border-color:var(--acid)}
+.pay{display:grid;gap:8px}
+.pay button{text-align:left;padding:14px;border:1px solid var(--line);background:var(--p1);border-radius:3px;cursor:pointer}
+.pay button.on{border-color:var(--acid)}
+.pay small{display:block;color:var(--mute)}
+.sum{white-space:pre-wrap;background:var(--p1);border:1px solid var(--line);padding:12px;font-size:14px;color:#c9cec4}
+.nav{display:flex;gap:10px;margin-top:16px}
+.ghost{flex:1;min-height:52px;border:1px solid var(--line);background:none;border-radius:3px;cursor:pointer;font-weight:600}
+a.cta{text-decoration:none;justify-content:center;flex:1}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:500}
+</style>
+<div class="ov" id="ovP"><div class="sht"><button class="x" data-close aria-label="Close">×</button><div id="pB"></div></div></div>
+<div class="ov" id="ovB"><div class="sht"><button class="x" data-close aria-label="Close">×</button><div class="in"><div class="kick mono">Your bag</div><div class="steps" id="steps" style="margin-top:12px"><i></i><i></i><i></i><i></i></div><div id="bB"></div></div></div></div>
+
+<!-- polish: forged buttons, armored cards, reveals -->
+<style>
+/* forged energy button */
+.cta{position:relative;isolation:isolate;overflow:hidden;background:#0b0e0b;color:#eef7dc;border:0;border-radius:3px;text-shadow:0 0 10px rgba(198,243,107,.45);letter-spacing:.02em}
+.cta::before{content:"";position:absolute;inset:-160%;z-index:-2;background:conic-gradient(from 0deg,transparent 0 62%,rgba(198,243,107,.25) 72%,#d8ff8a 80%,rgba(198,243,107,.25) 86%,transparent 94%);animation:spinb 3.2s linear infinite}
+.cta::after{content:"";position:absolute;inset:1.5px;z-index:-1;border-radius:2px;background:radial-gradient(circle at 7px 50%,#8b9587 1.3px,transparent 2.2px),radial-gradient(circle at calc(100% - 7px) 50%,#8b9587 1.3px,transparent 2.2px),linear-gradient(180deg,#363d35,#141814 52%,#1d221c);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -10px 18px rgba(198,243,107,.1)}
+@keyframes spinb{to{transform:rotate(360deg)}}
+.cta:hover{box-shadow:0 0 26px rgba(198,243,107,.35);transform:translateY(-1px)}
+.cta svg{color:var(--acid);filter:drop-shadow(0 0 6px var(--acid))}
+.hero .cta{min-height:56px;padding:0 26px;font-size:17px}
+.hero .cta svg{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(4px)}}
+/* hero art */
+.city{position:absolute;left:-2%;right:-2%;bottom:0;width:104%;height:auto;pointer-events:none}
+.city.back{color:#162016;bottom:18px;opacity:.9}
+.city.front{color:#070907}
+.city .win rect{animation:wf 4s infinite;filter:drop-shadow(0 0 3px #c6f36b)}
+.city .win rect:nth-child(3n){animation-delay:1.3s}.city .win rect:nth-child(2n){animation-delay:2.1s}
+@keyframes wf{0%,100%{opacity:.85}45%{opacity:.3}50%{opacity:1}}
+.hsig{position:absolute;right:-70px;top:60px;width:260px;height:260px;color:rgba(198,243,107,.13);animation:rot 60s linear infinite;pointer-events:none}
+.bolt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.bolt.on{animation:bl .55s ease-out}
+@keyframes bl{0%{opacity:1}12%{opacity:.2}24%{opacity:.95}100%{opacity:0}}
+.hero.zap .atmo{animation:hz .5s}
+@keyframes hz{0%,30%{filter:brightness(2.2) saturate(1.4)}100%{filter:none}}
+/* section rune behind headers */
+.sh2>div{position:relative}
+.sh2>div::before{content:"";position:absolute;left:-40px;top:-34px;width:130px;height:130px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%23c6f36b'%3E%3Ccircle cx='50' cy='50' r='46'/%3E%3Ccircle cx='50' cy='50' r='38' stroke-width='.6' stroke-dasharray='2 3'/%3E%3Ccircle cx='50' cy='50' r='24'/%3E%3Cpath d='M50 4v10M50 86v10M4 50h10M86 50h10M17 17l7 7M76 76l7 7M83 17l-7 7M24 76l-7 7'/%3E%3Cpath d='M50 30l17 10v20l-17 10l-17-10V40z'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.14;animation:rot 50s linear infinite;pointer-events:none;z-index:0}
+.sh2 h3,.sh2 p,.sh2 .kick{position:relative;z-index:1}
+/* armored product frames */
+.it .ph{box-shadow:0 0 0 1px #2a322a,0 14px 30px rgba(0,0,0,.55);transition:box-shadow .3s}
+.it .ph::before{content:"";position:absolute;inset:7px;z-index:2;pointer-events:none;opacity:.85;transition:inset .3s,opacity .3s;
+ background:linear-gradient(var(--acid),var(--acid)) top left/16px 2px no-repeat,linear-gradient(var(--acid),var(--acid)) top left/2px 16px no-repeat,linear-gradient(var(--acid),var(--acid)) top right/16px 2px no-repeat,linear-gradient(var(--acid),var(--acid)) top right/2px 16px no-repeat,linear-gradient(var(--acid),var(--acid)) bottom left/16px 2px no-repeat,linear-gradient(var(--acid),var(--acid)) bottom left/2px 16px no-repeat,linear-gradient(var(--acid),var(--acid)) bottom right/16px 2px no-repeat,linear-gradient(var(--acid),var(--acid)) bottom right/2px 16px no-repeat}
+.it:hover .ph{box-shadow:0 0 0 1px rgba(198,243,107,.7),0 0 30px rgba(198,243,107,.25)}
+.it:hover .ph::before{inset:4px;opacity:1}
+.it .ph::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 35%,rgba(198,243,107,.12) 47%,rgba(230,255,180,.85) 50%,rgba(198,243,107,.18) 53%,transparent 65%);transform:translateY(110%)}
+.it.pre{opacity:0;transform:translateY(28px)}
+.it.in{animation:rise .8s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.it.in .ph::after{animation:charge 1.2s ease-in var(--d,0s) both}
+.it.in .ph>img,.it.in .ph>.fab{animation:mat 1.3s ease-out var(--d,0s) both}
+.it.in .ph::before{animation:lock .5s cubic-bezier(.3,1.6,.5,1) calc(var(--d,0s) + .9s) both}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes charge{from{transform:translateY(110%)}to{transform:translateY(-110%)}}
+@keyframes mat{0%{filter:brightness(.15) sepia(1) hue-rotate(40deg) saturate(4) blur(4px)}55%{filter:brightness(1.4) sepia(.6) hue-rotate(40deg) saturate(2) blur(1px)}100%{filter:none}}
+@keyframes lock{from{inset:-6px;opacity:0}}
+.ed{background:linear-gradient(180deg,#3a423a,#141814);border:1px solid #59645a;color:var(--acid);text-shadow:0 0 8px rgba(198,243,107,.5);z-index:3}
+.low{z-index:3;animation:warn 1.4s ease-in-out infinite}
+@keyframes warn{50%{box-shadow:0 0 16px rgba(198,243,107,.8)}}
+.qa{z-index:3;border:1px solid #4a554a;background:linear-gradient(180deg,#2c332c,#0e110e)}
+.rv.pre{opacity:0;transform:translateY(24px)}
+.rv.in{animation:rise .8s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+/* bag pulse + footer city */
+.ib.bag.pz{animation:pz .6s}
+@keyframes pz{40%{transform:scale(1.3);color:var(--acid);filter:drop-shadow(0 0 8px var(--acid))}}
+.cityf{position:relative;margin-top:30px;height:120px;overflow:hidden;background:radial-gradient(60% 90% at 50% 100%,rgba(198,243,107,.16),transparent 70%)}
+.cityf svg{position:absolute;left:0;bottom:-2px;width:100%;height:auto;color:#050605}
+</style>
+
+<script src="assets/doomsday-audio.js"></script>
+<script>
+{
+/* ============ CONFIG — Unifeet Doomsday drop ============ */
+const C={
+  brand:"UNIFEET",
+  whatsapp:"255625990657", phone:"+255 625 990 657",
+  drop:"2026-12-18T00:00:00+03:00",
+  heroImg:"assets/doom.jpg",                       // key art path, e.g. "img/hero.jpg"
+  currency:"TZS",
+  shirtPrice:35000, capPrice:10000, comboPrice:40000, customPrice:45000,
+  fabric:"Heavyweight cotton, oversized boxy fit, washed finish. Printed in Dar.",
+  delivery:"Delivery across Dar es Salaam after confirmation, or pick up from us.",
+  sizes:["S","M","L","XL","XXL"],
+  customColors:["Black","White","Bone","Graphite","Forest green"],
+  sizeChart:[["S",54,70],["M",57,72],["L",60,74],["XL",63,76],["XXL",66,78]],
+  products:[
+   {id:"e1",name:"Sovereign",story:"The ruler in the hood. Washed black, cracked-ink print.",color:"Washed black",hex:"#2a2a28",c1:"#3a3a36",c2:"#151514",img:"assets/tee-0.svg"},
+   {id:"e2",name:"Citadel",story:"The fortress at the end of the world, in antique gold.",color:"Forest green",hex:"#2f4a33",c1:"#3c5a3f",c2:"#18261a",img:"assets/tee-1.svg"},
+   {id:"e3",name:"Incursion",story:"Two worlds colliding. Green fire on bone.",color:"Vintage bone",hex:"#d8d0bd",c1:"#cfc6b1",c2:"#8f8877",img:"assets/tee-2.svg"},
+   {id:"e4",name:"Zero Hour",story:"The clock hits zero. Acid-green digits on graphite.",color:"Faded graphite",hex:"#3d3d3b",c1:"#4a4a47",c2:"#1d1d1c",img:"assets/tee-3.svg"},
+   {id:"e5",name:"Iron Hand",story:"The gauntlet over a red sun. Ash grey, distressed.",color:"Ash grey",hex:"#9a9a94",c1:"#8f8f89",c2:"#4b4b47",img:"assets/tee-4.svg"}
+  ],
+  caps:[
+   {id:"c1",name:"Cap 01",color:"Black",hex:"#151515",c1:"#2a2a2a",c2:"#0c0c0c",img:"assets/cap-0.svg"},
+   {id:"c2",name:"Cap 02",color:"Olive",hex:"#4a5034",c1:"#565c3c",c2:"#24271a",img:"assets/cap-1.svg"},
+   {id:"c3",name:"Cap 03",color:"Graphite",hex:"#3d3d3b",c1:"#4a4a47",c2:"#1b1b1a",img:"assets/cap-2.svg"}
+  ]
+};
+/* ========================================================= */
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>C.currency+" "+n.toLocaleString("en-US");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const wa=t=>"https://wa.me/"+C.whatsapp+(t?"?text="+encodeURIComponent(t):"");
+const S=id=>C.products.find(p=>p.id===id),K=id=>C.caps.find(p=>p.id===id);
+const photo=(p,label)=>p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:`<div class="fab" style="--c1:${p.c1};--c2:${p.c2}"><b>${label}</b><span class="mono">Photo</span></div>`;
+const sl=p=>"0"+(C.products.indexOf(p)+1), cl=p=>"C"+(C.caps.indexOf(p)+1);
+
+/* static fills */
+if(C.heroImg){$("#heroImg").style.backgroundImage=`url("${C.heroImg}")`;$("#heroNote").remove()}
+$("#fFab").textContent=C.fabric;$("#fDel").textContent=C.delivery;
+$("#waLink").href=wa();$("#phone").textContent=C.phone;
+$("#sz").innerHTML=`<table><thead><tr><th>Size</th><th>Chest</th><th>Length</th></tr></thead><tbody>${C.sizeChart.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>`;
+const tkw=["Unifeet × Doomsday","5 shirt editions","3 caps","Your own design","Choose your edition","Delivery in Dar"],tk=tkw.map(t=>`<span>${t}<i>⬢</i></span>`).join("");$("#tick").innerHTML=tk+tk;const tk2=["The hour approaches","Armor up","Doomsday 18.12","Fan capsule"].map(t=>`<span>${t}</span>`).join("");$("#tick2").innerHTML=tk2+tk2+tk2;
+
+$("#grid").innerHTML=C.products.map(p=>`<article class="it" data-k="shirt" data-id="${p.id}" tabindex="0"><div class="ph">${photo(p,sl(p))}<span class="ed mono">Ed. ${sl(p)}</span><button class="qa" aria-label="Add ${esc(p.name)}">+</button></div><h4>${esc(p.name)}</h4><div class="pr">${fmt(C.shirtPrice)}</div><div class="sw"><i style="background:${p.hex}"></i>${esc(p.color)}</div></article>`).join("");
+$("#grid").insertAdjacentHTML("beforeend",`<article class="it" id="cusTile" tabindex="0"><div class="ph"><div class="fab" style="--c1:#26301f;--c2:#0c0f0b;border:1px dashed #4b5a3a"><b style="color:rgba(198,243,107,.5)">＋</b><span class="mono" style="color:var(--acid)">Your design</span></div></div><h4>Custom tee</h4><div class="pr">${fmt(C.customPrice)}</div><div class="sw">Bring your own art</div></article>`);
+$("#capGrid").innerHTML=C.caps.map(p=>`<article class="it" data-k="cap" data-id="${p.id}" tabindex="0"><div class="ph">${photo(p,cl(p))}<button class="qa" aria-label="Add ${esc(p.name)}">+</button></div><h4>${esc(p.name)}</h4><div class="pr">${fmt(C.capPrice)}</div><div class="sw"><i style="background:${p.hex}"></i>${esc(p.color)}</div></article>`).join("");
+$("#duo").innerHTML=`<div class="ph">${photo(C.products[0],"01")}</div><span class="plus">+</span><div class="ph cp">${photo(C.caps[0],"C1")}</div>`;
+$("#cbP").textContent=fmt(C.comboPrice);$("#cbW").textContent=fmt(C.shirtPrice+C.capPrice);$("#cbS").textContent="SAVE "+(C.shirtPrice+C.capPrice-C.comboPrice).toLocaleString("en-US");
+$("#cuP").textContent=fmt(C.customPrice);
+
+/* Uploaded ambience and distant double ticking are mixed by the shared engine. */
+let ac=null,on=false;
+function A(){return null}
+function nb(){return null}
+function boom(){}
+function click(){}
+function drone(){}
+window.DoomAmbience.subscribe(value=>{on=value});
+$("#snd").onclick=()=>window.DoomAmbience.toggle();
+
+/* hero smoke */
+const cv=$("#smoke"),cx=cv.getContext("2d");let W=0,H=0;const pf=[];
+function rs(){W=cv.width=cv.offsetWidth/2;H=cv.height=cv.offsetHeight/2}rs();addEventListener("resize",rs);
+for(let i=0;i<12;i++)pf.push({x:Math.random(),y:.3+Math.random()*.9,r:.2+Math.random()*.3,v:.0003+Math.random()*.0005,a:.04+Math.random()*.07});
+function fr(){cx.clearRect(0,0,W,H);for(const p of pf){p.y-=p.v;p.x+=Math.sin(p.y*6)*.0006;if(p.y<-.3){p.y=1.3;p.x=Math.random()}const r=p.r*W*1.6,g=cx.createRadialGradient(p.x*W,p.y*H,0,p.x*W,p.y*H,r);g.addColorStop(0,`rgba(140,220,110,${p.a})`);g.addColorStop(1,"rgba(0,0,0,0)");cx.fillStyle=g;cx.fillRect(0,0,W,H)}requestAnimationFrame(fr)}
+if(!reduce)fr();
+
+/* countdown */
+const T=new Date(C.drop).getTime(),o={timeZone:"Africa/Dar_es_Salaam"};
+$("#cdDate").textContent=new Date(T).toLocaleDateString("en-GB",{...o,day:"numeric",month:"short"}).toUpperCase()+" · "+new Date(T).toLocaleTimeString("en-GB",{...o,hour:"2-digit",minute:"2-digit"})+" EAT";
+const pad=n=>String(n).padStart(2,"0");let fired=false;const prv={};
+function thud(){if(!on||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(95,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)}
+function setD(id,v){const s=pad(v);if(prv[id]===s)return;prv[id]=s;const el=$("#"+id);el.textContent=s;el.classList.remove("burn");void el.offsetWidth;el.classList.add("burn")}
+function cd(){const s=Math.max(0,Math.floor((T-Date.now())/1000));setD("cD",Math.floor(s/86400));setD("cH",Math.floor(s%86400/3600));setD("cM",Math.floor(s%3600/60));setD("cS",s%60);
+ $("#cdBar").style.width=(s%60/60*100)+"%";$$(".col").forEach(c=>{c.classList.remove("beat");void c.offsetWidth;c.classList.add("beat")});
+ if(s===0){$("#cdLbl").textContent="Drop is live";if(!fired){fired=true;boom()}return}
+ if(s%60===0){const b=$("#cdBox");b.classList.remove("crack");void b.offsetWidth;b.classList.add("crack");zapS()}thud()}
+function zapS(){if(!on||!ac)return;const t=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb(.5);f.type="bandpass";f.Q.value=6;f.frequency.setValueAtTime(4200,t);f.frequency.exponentialRampToValueAtTime(300,t+.4);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);s.connect(f).connect(g).connect(ac.destination);s.start(t)}
+cd();setInterval(cd,1000);
+
+/* bag */
+let bag=[];const n=()=>bag.reduce((a,l)=>a+l.q,0),tot=()=>bag.reduce((a,l)=>a+l.q*l.price,0);
+function sync(){$("#cnt").textContent=n();$("#barTx").textContent=n()+" item"+(n()===1?"":"s")+" · "+fmt(tot());$("#bar").classList.toggle("on",n()>0)}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),1800)}
+function pulse(){const b=$("#bagBtn");b.classList.remove("pz");void b.offsetWidth;b.classList.add("pz")}
+function fly(){const src=document.querySelector("#ovP.on .ph"),bg=$("#bagBtn");if(!src||reduce)return pulse();const r=src.getBoundingClientRect(),b=bg.getBoundingClientRect(),c=src.cloneNode(true);
+ Object.assign(c.style,{position:"fixed",left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px",zIndex:70,margin:0,pointerEvents:"none",transition:"transform .85s cubic-bezier(.6,-.25,.75,1),opacity .85s",boxShadow:"0 0 0 2px #c6f36b,0 0 50px rgba(198,243,107,.7)"});
+ document.body.appendChild(c);requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transform=`translate(${b.left+b.width/2-r.left-r.width/2}px,${b.top+b.height/2-r.top-r.height/2}px) scale(${40/r.width}) rotate(-12deg)`;c.style.opacity=".4"}));setTimeout(()=>{c.remove();pulse()},870)}
+function add(l){fly();const f=l.kind!=="custom"&&bag.find(x=>x.key===l.key);f?f.q+=l.q:bag.push(l);sync();toast("Added · "+l.name);boom()}
+sync();
+
+const openO=id=>$("#"+id).classList.add("on"),closeP=()=>$("#ovP").classList.remove("on");
+$$("[data-close]").forEach(b=>b.onclick=()=>b.closest(".ov").classList.remove("on"));
+$$(".ov").forEach(v=>v.addEventListener("click",e=>{if(e.target===v)v.classList.remove("on")}));
+addEventListener("keydown",e=>{if(e.key==="Escape")$$(".ov.on").forEach(v=>v.classList.remove("on"))});
+$$("[data-go]").forEach(b=>b.onclick=()=>$("#"+b.dataset.go).scrollIntoView({behavior:reduce?"auto":"smooth"}));
+
+/* shared sheet pieces */
+const chips=(list,cur,attr)=>`<div class="chips">${list.map(v=>`<button class="${v===cur?"on":""}" data-${attr}="${esc(v)}">${esc(v)}</button>`).join("")}</div>`;
+const qtyRow=(q,label)=>`<div class="err" id="pE"></div><div class="addrow"><div class="qty"><button id="m" aria-label="Fewer">−</button><b>${q}</b><button id="pl" aria-label="More">+</button></div><button class="cta" id="ad">${label||"Add to bag"}</button></div>`;
+function wire(st,d,onAdd){$$("#pB [data-size]").forEach(b=>b.onclick=()=>{st.size=b.dataset.size;click();d()});
+ $("#m").onclick=()=>{st.q=Math.max(1,st.q-1);d()};$("#pl").onclick=()=>{st.q++;d()};$("#ad").onclick=onAdd;
+ const L=$("#szL");if(L)L.onclick=()=>{closeP();const s=$$("details")[3];s.open=true;s.scrollIntoView({behavior:"smooth"})}}
+const sizeBlock=st=>`<div class="lb"><span class="mono">Size</span><a id="szL">Size guide</a></div>${chips(C.sizes,st.size,"size")}`;
+const show=()=>{openO("ovP");$("#ovP .sht").scrollTop=0};
+
+function shirtSheet(p){const st={size:"",q:1};
+ const d=()=>{$("#pB").innerHTML=`<div class="ph">${photo(p,sl(p))}<span class="ed mono">Ed. ${sl(p)} of 05</span></div><div class="in"><div class="pt"><h3 class="disp">${esc(p.name)}</h3><span class="pr">${fmt(C.shirtPrice*st.q)}</span></div><p class="story">${esc(p.story)}</p><div class="sw"><i style="background:${p.hex}"></i>${esc(p.color)}</div>${sizeBlock(st)}${qtyRow(st.q)}
+ <ul class="spec"><li><span>Fabric</span>Heavyweight cotton</li><li><span>Fit</span>Oversized, boxy</li><li><span>Make it a combo</span><a href="#" id="toCombo" style="color:var(--acid)">+ cap for TZS 5,000 more</a></li></ul></div>`;
+  wire(st,d,()=>{if(!st.size){$("#pE").textContent="Choose a size first.";return}add({kind:"shirt",key:p.id+st.size,name:p.name+" tee",detail:"Size "+st.size,price:C.shirtPrice,q:st.q,thumb:p,tl:sl(p)});closeP()});
+  $("#toCombo").onclick=e=>{e.preventDefault();comboSheet(p.id,st.size)}};d();show()}
+
+function capSheet(p){const st={q:1};
+ const d=()=>{$("#pB").innerHTML=`<div class="ph">${photo(p,cl(p))}</div><div class="in"><div class="pt"><h3 class="disp">${esc(p.name)}</h3><span class="pr">${fmt(C.capPrice*st.q)}</span></div><p class="story">Doomsday cap · one size, adjustable strap.</p><div class="sw"><i style="background:${p.hex}"></i>${esc(p.color)}</div>${qtyRow(st.q)}</div>`;
+  wire(st,d,()=>{add({kind:"cap",key:p.id,name:p.name,detail:"One size",price:C.capPrice,q:st.q,thumb:p,tl:cl(p)});closeP()})};d();show()}
+
+function comboSheet(sid,size){const st={shirt:sid||"",cap:"",size:size||"",q:1};
+ const d=()=>{const sp=S(st.shirt),cp=K(st.cap);
+  $("#pB").innerHTML=`<div class="in" style="padding-top:22px"><div class="kick mono">The combo</div><div class="pt"><h3 class="disp">Shirt + cap</h3><span class="pr">${fmt(C.comboPrice*st.q)}</span></div>
+  <div class="duo"><div class="ph">${sp?photo(sp,sl(sp)):`<div class="fab" style="--c1:#1d221b;--c2:#0e100e"><b>?</b><span class="mono">Pick a shirt</span></div>`}</div><span class="plus">+</span><div class="ph cp">${cp?photo(cp,cl(cp)):`<div class="fab" style="--c1:#1d221b;--c2:#0e100e"><b>?</b><span class="mono">Pick a cap</span></div>`}</div></div>
+  <div class="lb"><span class="mono">Shirt</span></div><div class="choice-grid">${C.products.map(p=>`<button class="${p.id===st.shirt?"on":""}" data-sh="${p.id}" aria-label="Choose ${esc(p.name)} shirt" aria-pressed="${p.id===st.shirt}"><div class="ph">${photo(p,sl(p))}</div><span>${esc(p.name)}</span><small>${esc(p.color)}</small></button>`).join("")}</div>
+  ${sizeBlock(st)}
+  <div class="lb"><span class="mono">Cap</span></div><div class="choice-grid">${C.caps.map(p=>`<button class="${p.id===st.cap?"on":""}" data-cp="${p.id}" aria-label="Choose ${esc(p.name)} ${esc(p.color)} cap" aria-pressed="${p.id===st.cap}"><div class="ph">${photo(p,cl(p))}</div><span>${esc(p.name)}</span><small>${esc(p.color)}</small></button>`).join("")}</div>
+  ${qtyRow(st.q,"Add combo")}</div>`;
+  $$("#pB [data-sh]").forEach(b=>b.onclick=()=>{st.shirt=b.dataset.sh;click();d()});
+  $$("#pB [data-cp]").forEach(b=>b.onclick=()=>{st.cap=b.dataset.cp;click();d()});
+  wire(st,d,()=>{if(!st.shirt||!st.size||!st.cap){$("#pE").textContent="Pick a shirt, a size and a cap.";return}
+   add({kind:"combo",key:"cb"+st.shirt+st.size+st.cap,name:"Combo · "+sp.name+" + "+cp.name,detail:"Shirt size "+st.size+" · cap "+cp.color,price:C.comboPrice,q:st.q,thumb:sp,tl:sl(sp)});closeP()})};
+ d();show()}
+
+function customSheet(){const st={color:C.customColors[0],size:"",q:1,img:"",note:""};
+ const d=()=>{$("#pB").innerHTML=`<div class="in" style="padding-top:22px"><div class="kick mono">Custom</div><div class="pt"><h3 class="disp">Your design</h3><span class="pr">${fmt(C.customPrice*st.q)}</span></div>
+  <p class="story">Upload a preview so we can see it. You'll send the full-size file on WhatsApp.</p>
+  <label class="drop" for="cf">${st.img?`<img src="${st.img}" alt="Your design preview">`:`<b style="color:var(--ink)">Tap to add your design</b>PNG or JPG · preview only`}<input id="cf" type="file" accept="image/*"></label>
+  <label for="cn">Describe it (optional)</label><textarea id="cn" rows="2" placeholder="Front print, big on chest, keep the green…">${esc(st.note)}</textarea>
+  <div class="lb"><span class="mono">Shirt colour</span></div>${chips(C.customColors,st.color,"col")}
+  ${sizeBlock(st)}${qtyRow(st.q)}</div>`;
+  const keep=()=>{st.note=$("#cn").value.trim()};
+  $("#cf").onchange=e=>{const f=e.target.files[0];if(!f)return;keep();const r=new FileReader();r.onload=()=>{st.img=r.result;d()};r.readAsDataURL(f)};
+  $$("#pB [data-col]").forEach(b=>b.onclick=()=>{keep();st.color=b.dataset.col;click();d()});
+  $$("#pB [data-size]").forEach(b=>b.addEventListener("click",keep,true));
+  wire(st,d,()=>{keep();if(!st.size){$("#pE").textContent="Choose a size first.";return}
+   add({kind:"custom",key:"cu"+Date.now(),name:"Custom design tee",detail:st.color+" · size "+st.size+(st.note?" · "+st.note:""),price:C.customPrice,q:st.q,thumbImg:st.img});closeP()})};
+ d();show()}
+
+$$("#grid,#capGrid").forEach(g=>{g.addEventListener("click",e=>{const c=e.target.closest(".it");if(!c)return;if(c.id==="cusTile")return customSheet();c.dataset.k==="cap"?capSheet(K(c.dataset.id)):shirtSheet(S(c.dataset.id))});
+ g.addEventListener("keydown",e=>{const c=e.target;if(e.key==="Enter"&&c.id==="cusTile")customSheet();else if(e.key==="Enter"&&c.classList.contains("it"))c.dataset.k==="cap"?capSheet(K(c.dataset.id)):shirtSheet(S(c.dataset.id))})});
+$("#comboBtn").onclick=()=>comboSheet();$("#customBtn").onclick=customSheet;
+
+/* pick for me */
+$("#pickBtn").onclick=()=>{const its=$$("#grid .it[data-id]");let k=0;const end=10+Math.floor(Math.random()*its.length);
+ const h=setInterval(()=>{its.forEach(x=>x.classList.remove("spin"));its[k%its.length].classList.add("spin");click();
+  if(k>=end){clearInterval(h);const el=its[k%its.length];setTimeout(()=>{el.classList.remove("spin");shirtSheet(S(el.dataset.id))},500);boom()}k++},reduce?0:110)};
+
+/* checkout */
+let st=0;const D={name:"",phone:"",mode:"Delivery",addr:"",notes:"",pay:"Cash on confirmation"};
+const msg=()=>C.brand+" · DOOMSDAY DROP ORDER\n\n"+bag.map(l=>`• ${l.name} (${l.detail}) × ${l.q} = ${fmt(l.price*l.q)}`).join("\n")+`\n\nTotal: ${fmt(tot())}\n\nName: ${D.name}\nPhone: ${D.phone}\n${D.mode}${D.mode==="Delivery"?": "+D.addr:""}\nPayment: ${D.pay}`+(D.notes?"\nNotes: "+D.notes:"")+(bag.some(l=>l.kind==="custom")?"\n\n🎨 I'll send my custom design file in this chat.":"");
+const th=l=>l.thumbImg?`<img src="${l.thumbImg}" alt="">`:l.thumb?photo(l.thumb,l.tl):`<div class="fab" style="--c1:#2c3a26;--c2:#111"><b>★</b></div>`;
+function draw(){$$("#steps i").forEach((s,i)=>s.classList.toggle("on",i<=st));const B=$("#bB");
+ if(st===0){if(!bag.length){B.innerHTML=`<div class="empty">Your bag is empty.</div><button class="cta" style="width:100%;justify-content:center" id="br">Browse the drop</button>`;$("#br").onclick=()=>{$("#ovB").classList.remove("on");$("#editions").scrollIntoView()};return}
+  B.innerHTML=bag.map((l,i)=>`<div class="li"><div class="ph">${th(l)}</div><div><b>${esc(l.name)}</b><small>${esc(l.detail)} · ${fmt(l.price)}</small></div><div class="qty"><button data-m="${i}" aria-label="Fewer">−</button><b>${l.q}</b><button data-a="${i}" aria-label="More">+</button></div></div>`).join("")+`<div class="tot"><span>Total</span><span>${fmt(tot())}</span></div><button class="cta" style="width:100%;justify-content:center" id="n0">Continue to details</button>`;
+  $$("#bB [data-m]").forEach(b=>b.onclick=()=>{const l=bag[b.dataset.m];if(--l.q<1)bag.splice(b.dataset.m,1);sync();draw()});
+  $$("#bB [data-a]").forEach(b=>b.onclick=()=>{bag[b.dataset.a].q++;sync();draw()});$("#n0").onclick=()=>{st=1;draw()}}
+ else if(st===1){B.innerHTML=`<label for="fN">Name</label><input id="fN" autocomplete="name" value="${esc(D.name)}"><label for="fP">Phone</label><input id="fP" type="tel" autocomplete="tel" placeholder="07XX XXX XXX" value="${esc(D.phone)}">
+  <div class="lb"><span class="mono">Service</span></div><div class="chips">${["Delivery","Pickup"].map(m=>`<button data-v="${m}" class="${m===D.mode?"on":""}">${m}</button>`).join("")}</div>
+  <div style="display:${D.mode==="Delivery"?"block":"none"}"><label for="fA">Delivery address</label><input id="fA" placeholder="Area, street, landmark" value="${esc(D.addr)}"></div>
+  <label for="fT">Notes (optional)</label><textarea id="fT" rows="2">${esc(D.notes)}</textarea><div class="err" id="dE"></div>
+  <div class="nav"><button class="ghost" id="b1">Back</button><button class="cta" style="flex:1;justify-content:center" id="n1">Payment</button></div>`;
+  const sv=()=>{D.name=$("#fN").value.trim();D.phone=$("#fP").value.trim();D.addr=$("#fA").value.trim();D.notes=$("#fT").value.trim()};
+  $$("#bB [data-v]").forEach(b=>b.onclick=()=>{sv();D.mode=b.dataset.v;draw()});
+  $("#b1").onclick=()=>{sv();st=0;draw()};
+  $("#n1").onclick=()=>{sv();if(!D.name||D.phone.replace(/\D/g,"").length<9||(D.mode==="Delivery"&&!D.addr)){$("#dE").textContent="Add your name, a valid phone"+(D.mode==="Delivery"?" and address.":".");return}st=2;draw()}}
+ else if(st===2){B.innerHTML=`<div class="pay">${[["Cash on confirmation","Pay when we confirm your order"],["M-Pesa / Mobile Money","We send payment details on WhatsApp"]].map(p=>`<button data-v="${p[0]}" class="${p[0]===D.pay?"on":""}"><b>${p[0]}</b><small>${p[1]}</small></button>`).join("")}</div>
+  <div class="nav"><button class="ghost" id="b2">Back</button><button class="cta" style="flex:1;justify-content:center" id="n2">Review</button></div>`;
+  $$(".pay button").forEach(b=>b.onclick=()=>{D.pay=b.dataset.v;click();draw()});$("#b2").onclick=()=>{st=1;draw()};$("#n2").onclick=()=>{st=3;draw()}}
+ else{B.innerHTML=`<div class="sum">${esc(msg())}</div><p style="color:var(--mute);font-size:14px">WhatsApp opens with your order ready. Tap send there to lock it in.</p>
+  <div class="nav"><button class="ghost" id="b3">Back</button><a class="cta" id="sd" href="${esc(wa(msg()))}" target="_blank" rel="noopener">Send on WhatsApp</a></div>`;
+  $("#b3").onclick=()=>{st=2;draw()};$("#sd").addEventListener("click",boom)}}
+const openBag=()=>{st=0;draw();openO("ovB")};$("#bagBtn").onclick=openBag;$("#barBtn").onclick=openBag;
+
+/* ---- preloader: boot terminal -> iron gate ---- */
+function grind(){if(!ac)return;const t=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb(2.4);f.type="bandpass";f.Q.value=2.5;f.frequency.setValueAtTime(110,t);f.frequency.linearRampToValueAtTime(360,t+1.7);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.25);g.gain.linearRampToValueAtTime(.35,t+1.6);g.gain.exponentialRampToValueAtTime(.001,t+2.2);s.connect(f).connect(g).connect(ac.destination);s.start(t);
+ [[0,170],[.04,410],[.09,660]].forEach(([d,fq])=>{const o=ac.createOscillator(),og=ac.createGain();o.type="triangle";o.frequency.value=fq;og.gain.setValueAtTime(.22,t+d);og.gain.exponentialRampToValueAtTime(.001,t+d+.7);o.connect(og).connect(ac.destination);o.start(t+d);o.stop(t+d+.8)})}
+const boot=$("#boot");
+const endBoot=()=>{document.body.classList.remove("lock");setTimeout(()=>boot.classList.remove("open","replay"),2600)};
+$("#replayIntro").onclick=()=>{boot.classList.add("replay","ready");document.body.classList.add("lock")};
+{const lines=["> UNIFEET SYSTEMS v26.12","> LINK: DAR ES SALAAM ............. OK","> ARMORY: 5 EDITIONS · 3 CAPS ..... OK","> CUSTOM FORGE ONLINE ............. OK","> DOOMSDAY CLOCK SYNCED ............ OK","> ACCESS GRANTED"];
+ const tx=$("#bootTx"),bar=$("#bootBar"),pc=$("#bootPc");let i=0;
+ const ready=()=>boot.classList.add("ready");
+ const prog=()=>{const p=Math.round(i/lines.length*100);bar.style.width=p+"%";pc.textContent=p+"%"};
+ if(reduce){tx.textContent=lines.join("\n");i=lines.length;prog();ready()}
+ else{const line=()=>{if(i>=lines.length){setTimeout(ready,450);return}const t=lines[i];let k=0;tx.textContent+=(i?"\n":"");
+   const h=setInterval(()=>{tx.textContent+=t[k++];if(k>=t.length){clearInterval(h);i++;prog();setTimeout(line,140)}},9)};setTimeout(line,250)}}
+$("#gateBtn").onclick=()=>{window.DoomAmbience.setEnabled(true);boot.classList.add("open");endBoot()};
+$("#skip").onclick=()=>{boot.classList.add("ready","open");endBoot()};
+
+/* ---- hero lightning ---- */
+function strike(){if(reduce||document.hidden)return;const p=$("#boltP");let x=20+Math.random()*60,y=0,d=`M${x} 0`;while(y<60){x+=(Math.random()-.5)*14;y+=4+Math.random()*7;d+=` L${x.toFixed(1)} ${y.toFixed(1)}`}p.setAttribute("d",d);
+ const b=$("#bolt"),h=$("#hero");b.classList.remove("on");h.classList.remove("zap");void b.offsetWidth;b.classList.add("on");h.classList.add("zap");
+ if(on&&ac){const t=ac.currentTime,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nb(1.4);f.type="lowpass";f.frequency.setValueAtTime(2500,t);f.frequency.exponentialRampToValueAtTime(90,t+1.2);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+1.4);s.connect(f).connect(g).connect(ac.destination);s.start(t)}}
+setInterval(()=>{if(Math.random()<.6)strike()},9000);setTimeout(strike,4200);
+
+/* ---- reveals ---- */
+if("IntersectionObserver" in window&&!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("pre");e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.18});
+ $$(".it").forEach((el,i)=>{el.style.setProperty("--d",(el.parentElement.classList.contains("c3")?i%3*.12:i%2*.15)+"s");el.classList.add("pre");io.observe(el)});
+ $$(".rv").forEach((el,i)=>{el.style.setProperty("--d",(el.classList.contains("law")?.15:0)+"s");el.classList.add("pre");io.observe(el)})}
+}
+</script>
+<style>
+
+/* Shared usability repairs; each option retains its original visual treatments. */
+.cd{padding:12px 14px}.cdh{margin-bottom:8px}.slot{padding:7px 0 5px}.slot b{font-size:32px}.slot small{margin-top:4px}.drain{margin-top:8px}.sh2 h3{font-size:38px}
+.hero>#bolt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero{height:clamp(240px,36svh,300px);min-height:0;isolation:isolate}
+.hero .tx{width:100%;flex:0 0 100%;padding:0 20px 18px;z-index:3}
+.hero .bgimg{background-position:center 25%;animation:none;transform:none}
+.hero .shade{background:linear-gradient(90deg,#071007b8,#07100718),linear-gradient(0deg,#0b0d0bfa,transparent 90%)}
+.h1{font-size:clamp(44px,14vw,68px);line-height:1.04;margin:8px 0 3px;overflow-wrap:normal}
+.h2{font-size:clamp(23px,6.5vw,30px);margin-bottom:7px}
+.hero p{font-size:14px;line-height:1.4;margin-bottom:12px;max-width:310px}
+.hero .kick{font-size:10px}.hero .cta{min-height:44px;padding:0 18px;font-size:14px}
+.hero .hsig,.hero .city{opacity:.25}.hero .grain{animation:none;opacity:.05}
+.sec{padding-top:24px}.tkw{height:58px}.tk.main{transform:translateY(-50%) rotate(-1deg)}.tk.b2{display:none}
+.tk div,.tk.b2 div{animation:none}.tk span{font-size:11px;padding:12px 16px}
+.intro-replay{background:none;border:1px solid var(--line);padding:6px 8px;color:var(--acid);font:11px 'Share Tech Mono',monospace;cursor:pointer}
+#boot:not(.replay){display:none}#boot.replay{display:block}
+.samp{font-size:12px;color:var(--mute)}.grid .ph{aspect-ratio:1.04}.ph img{object-fit:cover}
+.choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.choice-grid button{position:relative;display:block;min-width:0;padding:0 0 8px;background:var(--p1);border:1px solid var(--line);color:var(--ink);text-align:left;cursor:pointer}
+.choice-grid .ph{aspect-ratio:1.1;border-radius:0}.choice-grid span{display:block;font-size:12px;padding:5px 7px 0;line-height:1.25}.choice-grid small{display:block;font-size:10px;color:var(--mute);padding:3px 7px 0}
+.choice-grid button.on{border-color:var(--acid);box-shadow:inset 0 0 0 1px var(--acid)}
+.choice-grid button.on:after{content:'✓';position:absolute;right:5px;top:5px;background:var(--acid);color:#0b0d0b;width:18px;height:18px;text-align:center;font-size:12px}
+.sht .duo .ph{max-height:165px}.sht>.ph,#pB>.ph{max-height:235px;aspect-ratio:auto}.sht>.ph img,#pB>.ph img{object-fit:contain}
+@media(max-width:360px){.hd .mono{display:none}.h1{font-size:44px}.cat{gap:6px;padding-left:14px;padding-right:14px}.cat button{font-size:12px;padding:0 12px}.cat button b{font-size:11px}.choice-grid span{font-size:11px}}
+.cta::before,.cta svg,.tab .sig,.chain svg,.sh2>div::before{animation:none!important}.hsig{animation:none}.tk div{animation:mq 45s linear infinite}
+</style>
+</body>
+</html>
+
+
